@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="stylesheet" href="styles.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
 
     <link
       rel="icon"
@@ -14,43 +14,201 @@
 
     <title>Frontend Mentor | Weather app</title>
   </head>
+
   <body>
-    <nav>
-      <button class="units-button">Units</button>
-    </nav>
+    <div class="page-container">
+      <nav>
+        <div class="nav-content">
+          <img src="assets/images/logo.svg" alt="logo" />
 
-    <header>
-      <h1>How's the sky looking today like?</h1>
+          <div class="units-container">
+            <button class="units-button text-preset-8" type="button">
+              <img src="./assets/images/icon-units.svg" alt="" />
+              Units
+              <img src="assets/images/icon-dropdown.svg" alt="" />
+            </button>
 
-      <form class="search-form">
-        <input id="city" type="text" placeholder="Search for location" />
-        <button type="submit">Search</button>
-      </form>
+            <div class="units-dropdown" hidden>
+              <p>Temperature</p>
+
+              <button type="button" data-unit="celsius" class="active">
+                Celsius (°C)
+                <img
+                  src="assets/images/icon-checkmark.svg"
+                  alt=""
+                  class="unit-checkmark"
+                />
+              </button>
+
+              <button type="button" data-unit="fahrenheit">
+                Fahrenheit (°F)
+                <img
+                  src="assets/images/icon-checkmark.svg"
+                  alt=""
+                  class="unit-checkmark"
+                />
+              </button>
+
+              <p>Wind speed</p>
+
+              <button type="button" data-wind-unit="kmh" class="active">
+                km/h
+                <img
+                  src="assets/images/icon-checkmark.svg"
+                  alt=""
+                  class="unit-checkmark"
+                />
+              </button>
+
+              <button type="button" data-wind-unit="mph">
+                mph
+                <img
+                  src="assets/images/icon-checkmark.svg"
+                  alt=""
+                  class="unit-checkmark"
+                />
+              </button>
+
+              <p>Precipitation</p>
+
+              <button type="button" data-precip-unit="mm" class="active">
+                Millimeters (mm)
+                <img
+                  src="assets/images/icon-checkmark.svg"
+                  alt=""
+                  class="unit-checkmark"
+                />
+              </button>
+
+              <button type="button" data-precip-unit="in">
+                Inches (in)
+                <img
+                  src="assets/images/icon-checkmark.svg"
+                  alt=""
+                  class="unit-checkmark"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <header>
+        <div class="header-text">
+          <h1 class="text-preset-2">How's the sky looking today like?</h1>
+        </div>
+      </header>
+
+      <div class="search-section">
+        <form class="search-form">
+          <div class="search-input">
+            <img src="assets/images/icon-search.svg" alt="" />
+
+            <input
+              class="text-preset-5"
+              id="city"
+              type="text"
+              placeholder="Search for a place..."
+              autocomplete="off"
+            />
+          </div>
+
+          <button class="text-preset-5" type="submit">Search</button>
+        </form>
+      </div>
 
       <div class="city-search"></div>
-    </header>
 
-    <main>
-      <section class="current-forecast">
-        <h2 class="city-forecast"></h2>
+      <div class="search-icon">
+        <img src="./assets/images/icon-loading.svg" alt="Loading" />
+        <p>Search in progress</p>
+      </div>
 
-        <div class="weather-stats">
-          <span>Feels like</span>
-          <span>Humidity</span>
-          <span>Wind</span>
-          <span>Precipitation</span>
-        </div>
-      </section>
+      <main>
+        <!-- CURRENT FORECAST -->
 
-      <section class="daily-forecast">
-        <p>Daily forecast</p>
-      </section>
+        <section class="current-forecast">
+          <div class="current-weather-card">
+            <div class="loading-icon">
+              <img src="./assets/images/icon-loading.svg" alt="Loading" />
+              <p>Loading...</p>
+            </div>
 
-      <section class="hourly-forecast">
-        <p>Hourly forecast</p>
-      </section>
-    </main>
+            <div class="city-forecast"></div>
+          </div>
 
-    <script src="script.js" defer></script>
+          <div class="weather-stats text-preset-6">
+            <div class="weather-stat">
+              <span>Feels Like</span>
+              <span class="text-preset-3" id="feels-like">–</span>
+            </div>
+
+            <div class="weather-stat">
+              <span>Humidity</span>
+              <span class="text-preset-3" id="humidity">–</span>
+            </div>
+
+            <div class="weather-stat">
+              <span>Wind</span>
+              <span class="text-preset-3" id="wind">–</span>
+            </div>
+
+            <div class="weather-stat">
+              <span>Precipitation</span>
+              <span class="text-preset-3" id="precipitation">–</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- DAILY FORECAST -->
+
+        <section class="daily-forecast">
+          <h2 class="text-preset-5">Daily forecast</h2>
+
+          <div class="daily-grid">
+            <div class="day-option placeholder"></div>
+            <div class="day-option placeholder"></div>
+            <div class="day-option placeholder"></div>
+            <div class="day-option placeholder"></div>
+            <div class="day-option placeholder"></div>
+            <div class="day-option placeholder"></div>
+            <div class="day-option placeholder"></div>
+          </div>
+        </section>
+
+        <!-- HOURLY FORECAST -->
+
+        <!-- HOURLY FORECAST -->
+
+        <section class="hourly-forecast">
+          <div class="hourly-header">
+            <h2 class="text-preset-5">Hourly forecast</h2>
+
+            <div class="hourly-day-container">
+              <button
+                class="hourly-day-button text-preset-7"
+                type="button"
+                aria-expanded="false"
+                aria-controls="hourly-day-dropdown"
+              >
+                <span class="selected-day">–</span>
+
+                <img src="assets/images/icon-dropdown.svg" alt="" />
+              </button>
+
+              <div
+                class="hourly-day-dropdown"
+                id="hourly-day-dropdown"
+                hidden
+              ></div>
+            </div>
+          </div>
+
+          <div class="hourly-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
   </body>
 </html>
