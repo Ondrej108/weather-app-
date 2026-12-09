@@ -10,9 +10,9 @@ The application uses real-time weather data from the Open-Meteo API and is built
 
 This project is part of a Frontend Mentor challenge and is currently under development.
 
-Live Demo
+## 🌐 Live Demo
 
-🌐 View live application
+[View live application](https://ondrej108.github.io/weather-app-/)
 
 Features
 
